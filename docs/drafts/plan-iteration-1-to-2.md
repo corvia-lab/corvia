@@ -23,10 +23,18 @@ Read these first:
   - `docs/architecture/architecture-requirements.md` with AR-01 to AR-19, status *Draft*.
   - `docs/architecture/decisions/0001-generic-core-model.md`, status *Proposed*.
   - The ADR convention in `AGENTS.md`.
-  - The rename "stage" → "iteration" (README). A *stage* now means Development, Test or Production.
+  - The new terminology in the README: *iteration* and *stage* are separate terms (see below).
   - Links to the archived change replaced by permalinks to commit `c445a5f`.
 
-**Terminology in this plan:** It follows PR #3. "Iteration 1" means the old "stage 1". The archived change keeps its folder name.
+**Terminology.** This plan uses the terms as defined in the README (PR #3):
+
+| Term | Meaning |
+|---|---|
+| **Iteration** | One research and development cycle of the project (Iteration 1, Iteration 2, …). |
+| **Stage** | One of Development, Test or Production in a corvia installation. A stage never means an iteration. |
+| **Promotion** | Transfer of a version from Development to Test or from Test to Production after explicit approval. |
+
+Documents written before 2026-11-26 still say "stage 1" for Iteration 1. They are kept as written. File and folder names such as `stage-1-findings.md` or the archived change `2026-11-23-stage-1-metamodel-exploration` keep their names, because renaming them would break links. New documents, names and changes use "iteration" only, e.g. `baseline-iteration-1-specs`.
 
 **Known environment limits** seen in agent sessions:
 
@@ -108,7 +116,7 @@ Not required: final content, or agreement with every proposal.
 
 1. Check the PR against the T1 checklist. In particular:
    - Commit `c445a5f` is reachable from `main`, and the permalinks resolve.
-   - The rename "stage" → "iteration" is applied consistently, and older documents are left as written, as the README says.
+   - The terminology is applied consistently: *iteration* for project cycles, *stage* only for Development, Test or Production. Older documents are left as written, as the README says.
    - Every reference to D1–D9 and to the findings matches the archived text.
    - The new `AGENTS.md` rows are consistent with T1.
 2. For each AR and for ADR 0001, sort the points into three groups:
@@ -192,8 +200,8 @@ Not required: final content, or agreement with every proposal.
 | 2 | License criterion: linked libraries, distributed images, services supplied by the operator | AR-18 | ADR 0002 |
 | 3 | Confirm volume and concurrency targets | AR-14 | Confirm the requirement (no ADR) |
 | 4 | Model boundaries and references across models | AR-04 | ADR |
-| 5 | Unit of versioning and promotion; stages in separate installations | AR-05 | ADR (decide together with 6) |
-| 6 | Pending changes on promotion; write-back targets per stage | AR-08 | ADR (together with 5) |
+| 5 | Unit of versioning and promotion; whether the stages (Development, Test, Production) can live in separate installations | AR-05 | ADR (decide together with 6) |
+| 6 | Pending changes on promotion; write-back targets per stage (Development, Test, Production) | AR-08 | ADR (together with 5) |
 | 7 | Identity across sources: link or merge, and counting | AR-07 | ADR |
 | 8 | Reference workload, latency targets, measurement boundary | AR-15 | Confirm the requirement, then run an experiment |
 | 9 | Physical storage | ADR 0001, AR-11, AR-15 | ADR, after the experiment in 8 |
