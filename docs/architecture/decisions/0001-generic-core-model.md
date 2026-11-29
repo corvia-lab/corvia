@@ -35,8 +35,8 @@ Within this decision:
 | Alternative | Pros | Why not chosen |
 |---|---|---|
 | **A specific data model per domain** (e.g. tables for devices, applications, letters) | Simple queries, strong typing, easy to optimize, a UI that fits each domain | Every new domain needs code and a schema migration. Relationships across domains have to be built per pair. Contradicts the core idea (user-defined types, any domain) and the confirmed Iteration 1 hypothesis. |
-| **Generic model and a generic UI only** | Least code, every domain works at once | The Iteration 1 findings doubt that users accept it. Excludes tailored workflows (e.g. composing a business letter). |
-| **Adopt a standard such as RDF/OWL with SHACL** | Mature standard, known to agents, existing tools | Already considered in design D1: heavy to learn, makes an intuitive UI harder, and n-ary relationships and relationships on relationships need extra constructs (reification). |
+| **Generic model and a generic UI only** | Least code, every domain works at once | The Iteration 1 findings leave acceptance of a fully generic UI open and record the option of a UI built on a concrete model. Excludes tailored workflows (e.g. composing a business letter). |
+| **Adopt a standard such as RDF/OWL with SHACL** | Mature standard, known to agents, existing tools | Already considered in design D1 for this alternative: heavy to learn, and it makes an intuitive UI harder. D1's point that n-ary relationships and relationships between relationships need special constructs is made there for property graphs, not as a finding about RDF. |
 
 ## Consequences
 

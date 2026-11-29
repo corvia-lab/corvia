@@ -1,7 +1,7 @@
 # corvia – Architecture requirements
 
 > **Status:** Draft (2026-11-26)
-> **Review and revision:** Codex (AI agent); status column added by Grok 4.7 (Cursor agent, 2026-11-29)
+> **Review and revision:** Codex (AI agent); status column and citation fixes by Grok 4.7 (Cursor agent, 2026-11-29)
 
 These requirements cover qualities and behavior that shape the architecture of corvia. Feature details belong in the specifications. Sections marked **Open decision** identify choices for the maintainers. Proposed targets and examples give them a basis for deciding.
 
@@ -41,7 +41,7 @@ Users define their own item types, attributes and relationship types while the s
 
 **Explanation:** Creating or changing a model needs no code change, no database schema migration and no restart. Attributes are typed (string, text, number, boolean, date, enum, and possibly more later). A model change and any necessary data corrections can be submitted together under AR-03. For example, making an attribute required can include a default or explicit values for the affected items. If any item would still violate the new rule, corvia rejects the change and identifies the affected items.
 
-**Rationale:** This is the core idea of corvia ([README](../../README.md), [initial concept §2](../drafts/initial-concept.md)). Iteration 1 confirmed that one generic meta-model can describe three very different domains ([findings](../findings/stage-1-findings.md)). See also [ADR 0001](decisions/0001-generic-core-model.md).
+**Rationale:** This is the core idea of corvia ([README](../../README.md), [initial concept §1](../drafts/initial-concept.md)). Users defining types, attributes and relationships is [initial concept §2.1](../drafts/initial-concept.md) and [§2.2](../drafts/initial-concept.md). Iteration 1 confirmed that one generic meta-model can describe three very different domains ([findings](../findings/stage-1-findings.md)). See also [ADR 0001](decisions/0001-generic-core-model.md).
 
 ## AR-02: Relationships are items
 
@@ -71,7 +71,7 @@ Users can relate items across domains, such as the chain from business process t
 
 Does a use case require the application and its server to live in independently managed models? Iteration 1 gives each item an ID unique within its model. If references between models are required, the maintainers must decide how a reference identifies the target model and item, which target version or stage it resolves to (AR-05), and what a reader may see when they lack access to the target model (AR-17). [Iteration 1 item identity](../../spec/metamodel/README.md#item)
 
-**Rationale:** _Relate_ across domains and sources is the central promise of corvia ([README](../../README.md), use case "processes → systems → infrastructure" in [initial concept §5](../drafts/initial-concept.md)). The Iteration 1 models are isolated and share no vocabulary ([findings](../findings/stage-1-findings.md), "Where it needed workarounds").
+**Rationale:** _Relate_ across domains and sources is the central promise of corvia ([README](../../README.md), use case "processes → systems → infrastructure" in [initial concept §5](../drafts/initial-concept.md)). The Iteration 1 models are isolated. The findings record that the smart home and enterprise models share no vocabulary ([findings](../findings/stage-1-findings.md), "Where it needed workarounds").
 
 ## AR-05: Versioning, stages and merge
 
@@ -101,7 +101,7 @@ Items, relationships and single attributes can be bound to a source by connector
 
 **Open decision**
 
-How should users identify two source records as the same real-world object? In the smart home example, Home Assistant reports `dev-lr-plug` and the router reports `dev-lr-plug-router`. Both items are named “Living Room Plug”. The connector and external ID identify each source record. The maintainers still need to decide how a user confirms a match, whether to link or merge the records, and how a device count treats a confirmed match. Either representation must retain both source bindings and the provenance of their values. [Smart home items](../../examples/smart-home/items.yaml) · [Iteration 1 findings](../findings/stage-1-findings.md#where-it-needed-workarounds)
+How should users identify two source records as the same real-world object? In the smart home example, corvia item `dev-lr-plug` is bound to Home Assistant external ID `switch.living_room_plug`, and item `dev-lr-plug-router` is bound to router external ID `client-17`. Both items are named “Living Room Plug”. The connector and external ID identify each source record. The maintainers still need to decide how a user confirms a match, whether to link or merge the records, and how a device count treats a confirmed match. Either representation must retain both source bindings and the provenance of their values. [Smart home items](../../examples/smart-home/items.yaml) · [Iteration 1 findings](../findings/stage-1-findings.md#where-it-needed-workarounds)
 
 **Rationale:** Design decision D4 of Iteration 1; connectors are not part of the project ([README](../../README.md), [initial concept §3](../drafts/initial-concept.md)). Keeping credentials out of the core reduces the security risk of a corvia installation.
 
@@ -147,7 +147,7 @@ Which letters contain a given document part? Start with the part itself and foll
 
 The smart home question “Which connections depend on this VPN tunnel?” is another use of role-aware traversal.
 
-**Rationale:** Open question 8 of the [findings](../findings/stage-1-findings.md), decided there to be looked at in depth. Together with AR-02 and AR-14, this decides the choice of storage.
+**Rationale:** The [findings](../findings/stage-1-findings.md) list "Transitive connections" as an open question and say it was decided to look at it separately and in more depth. That bullet is numbered 8, and the following bullet is also numbered 8 ("Technology"). Together with AR-02 and AR-14, this decides the choice of storage.
 
 ## AR-12: Import and export as files
 
@@ -167,7 +167,7 @@ Every model can be used with generic views (tree, table, details, pending change
 
 **Explanation:** Generic views are driven only by the model and a presentation layer (labels, icons, title attribute, edges, drill-down, views). Domain-specific views use the public API (AR-09). List views and trees load data page by page or lazily, never a whole model at once.
 
-**Rationale:** Design decisions D3 and D7 of Iteration 1. The decision on Iteration 2 in the [findings](../findings/stage-1-findings.md) doubts that a purely generic UI is accepted and proposes domain-specific views. Paging follows from the business letter volumes (findings, "UI fine-tuning deferred").
+**Rationale:** Design decision D3 of Iteration 1 separates presentation from the meta-model. D7 required the prototype to show one generic UI for both domains, without type-specific code. The Iteration 2 assessment in the [findings](../findings/stage-1-findings.md) says whether a fully generic UI is acceptable cannot be judged yet, and records the option of building the UI on a concrete model. Paging follows from the business letter volumes (findings, "UI fine-tuning deferred").
 
 ## AR-14: Data volume
 
