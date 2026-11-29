@@ -1,7 +1,9 @@
-# Review of PR #3: architecture requirements and ADR 0001
+# Agent pre-check of PR #3: architecture requirements and ADR 0001
 
 > **Status:** Draft (2026-11-29)
-> **Reviewer:** Grok 4.7 (Cursor agent), against task T2 of the [transition plan](../drafts/plan-iteration-1-to-2.md)
+> **Checked by:** Grok 4.7 (Cursor agent), against task T2 of the [transition plan](../drafts/plan-iteration-1-to-2.md)
+> **Independence:** This is not the T2 maintainer review. The agent worked for the author of the pull request (gp), fixed the group A points on the branch and then checked the result. The maintainer review by quasipapa is still required.
+> **Pending:** quasipapa's review and approval, and quasipapa's group C points.
 > **Pull request:** [corvia-lab/corvia#3](https://github.com/corvia-lab/corvia/pull/3), branch `architecture-requirements`
 > **Scope:** Consistency with the T1 checklist. This review does not accept any requirement or ADR.
 
@@ -9,7 +11,7 @@ The plan's T2 output also names a GitHub review for group A. That review was not
 
 ## Result
 
-**Not approved.** Approval is a maintainer action. This agent does not approve or merge the pull request.
+**Pending maintainer review.** Approval is a maintainer action. This agent does not approve or merge the pull request. When quasipapa has reviewed the pull request, this section records the result (approved or changes requested).
 
 Group A inconsistencies found in the check are corrected on this branch. ADR 0001 remains **Proposed**. No architecture requirement is **Accepted**.
 
@@ -64,7 +66,11 @@ The part-to-letter check is a **fact** of this review: `part-tariff-row` is a ch
 
 ## Group C — content disagreement or a new maintainer idea
 
-**None from this review.** This agent has no maintainer disagreement and no new content idea to add. Points that are already marked open in the pull request are listed below and are not reclassified as disagreements.
+**Open, to be added by quasipapa.** This agent has no maintainer disagreement and no new content idea to add. quasipapa noted changes that came to mind while reading the architecture requirements ([journal of 2026-11-28](../journal/2026-11-28-pr-review-and-openspec-transition.md), section 2.3). They belong in this table and go to plan task T5 or T6, not into this pull request. Points that are already marked open in the pull request are listed below and are not reclassified as disagreements.
+
+| AR-ID | Observation | Affected capability | Proposed change | Source |
+|---|---|---|---|---|
+| — | *to be added by quasipapa* | | | |
 
 ## Left open — not decided here
 

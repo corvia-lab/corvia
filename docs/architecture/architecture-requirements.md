@@ -1,6 +1,7 @@
 # corvia – Architecture requirements
 
 > **Status:** Draft (2026-11-26)
+> **Proposed by:** gp, drafted with Claude (AI agent)
 > **Review and revision:** Codex (AI agent); status column and citation fixes by Grok 4.7 (Cursor agent, 2026-11-29)
 
 These requirements cover qualities and behavior that shape the architecture of corvia. Feature details belong in the specifications. Sections marked **Open decision** identify choices for the maintainers. Proposed targets and examples give them a basis for deciding.
@@ -167,7 +168,7 @@ Every model can be used with generic views (tree, table, details, pending change
 
 **Explanation:** Generic views are driven only by the model and a presentation layer (labels, icons, title attribute, edges, drill-down, views). Domain-specific views use the public API (AR-09). List views and trees load data page by page or lazily, never a whole model at once.
 
-**Rationale:** Design decision D3 of Iteration 1 separates presentation from the meta-model. D7 required the prototype to show one generic UI for both domains, without type-specific code. The Iteration 2 assessment in the [findings](../findings/stage-1-findings.md) says whether a fully generic UI is acceptable cannot be judged yet, and records the option of building the UI on a concrete model. Paging follows from the business letter volumes (findings, "UI fine-tuning deferred").
+**Rationale:** Design decision D3 of Iteration 1 separates presentation from the meta-model. D7 required the prototype to show one generic UI for both domains, without type-specific code. The assessment by quasipapa in the [findings](../findings/stage-1-findings.md#decision-on-stage-2) (section "Decision on stage 2") says whether a fully generic UI is acceptable cannot be judged yet, and records the option of building the UI on a concrete model. Paging follows from the business letter volumes (findings, "UI fine-tuning deferred").
 
 ## AR-14: Data volume
 
