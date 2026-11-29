@@ -4,6 +4,7 @@
 > **Proposed by:** gp, drafted with Claude (AI agent)
 > **Review and revision:** Codex (AI agent)
 > **To decide:** quasipapa and gp
+> **Acceptance:** Not accepted. Approving a pull request does not accept this decision. Acceptance is a later status change. See [CONTRIBUTING.md](../../../CONTRIBUTING.md).
 > **Related:** [Iteration 1 findings](../../findings/stage-1-findings.md), [architecture requirements](../architecture-requirements.md)
 
 ## Context

@@ -1,33 +1,37 @@
 # corvia – Architecture requirements
 
 > **Status:** Draft (2026-11-26)
-> **Review and revision:** Codex (AI agent)
+> **Review and revision:** Codex (AI agent); status column added by Grok 4.7 (Cursor agent, 2026-11-29)
 
 These requirements cover qualities and behavior that shape the architecture of corvia. Feature details belong in the specifications. Sections marked **Open decision** identify choices for the maintainers. Proposed targets and examples give them a basis for deciding.
 
+No requirement in this document is accepted. Approving the pull request that contains it does not accept any of them. Acceptance is a later change to the status column, under the model proposed in [CONTRIBUTING.md](../../CONTRIBUTING.md) (decision M2 is open).
+
 ## Overview
 
-| ID                                                      | Title                                   |
-| ------------------------------------------------------- | --------------------------------------- |
-| [AR-01](#ar-01-user-defined-models-at-runtime)          | User-defined models at runtime          |
-| [AR-02](#ar-02-relationships-are-items)                 | Relationships are items                 |
-| [AR-03](#ar-03-model-rules-are-enforced-on-every-write) | Model rules are enforced on every write |
-| [AR-04](#ar-04-relationships-across-domains-and-models) | Relationships across domains and models |
-| [AR-05](#ar-05-versioning-stages-and-merge)             | Versioning, stages and merge            |
-| [AR-06](#ar-06-traceable-change-history)                | Traceable change history                |
-| [AR-07](#ar-07-source-binding-without-source-knowledge) | Source binding without source knowledge |
-| [AR-08](#ar-08-synchronization-on-demand)               | Synchronization on demand               |
-| [AR-09](#ar-09-api-first)                               | API first                               |
-| [AR-10](#ar-10-agent-access)                            | Agent access                            |
-| [AR-11](#ar-11-transitive-queries)                      | Transitive queries                      |
-| [AR-12](#ar-12-import-and-export-as-files)              | Import and export as files              |
-| [AR-13](#ar-13-generic-views-and-domain-specific-views) | Generic views and domain-specific views |
-| [AR-14](#ar-14-data-volume)                             | Data volume                             |
-| [AR-15](#ar-15-response-times)                          | Response times                          |
-| [AR-16](#ar-16-runs-in-docker-on-a-single-node)         | Runs in Docker on a single node         |
-| [AR-17](#ar-17-authentication-and-authorization)        | Authentication and authorization        |
-| [AR-18](#ar-18-licenses-of-components-and-dependencies) | Licenses of components and dependencies |
-| [AR-19](#ar-19-small-agent-friendly-technology-stack)   | Small, agent-friendly technology stack  |
+`Proposed` means the text states a requirement the maintainers have not accepted. `Open decision` means the section names a choice that is still open. The status matches that section; it does not decide the choice.
+
+| ID | Title | Status |
+|---|---|---|
+| [AR-01](#ar-01-user-defined-models-at-runtime) | User-defined models at runtime | Proposed |
+| [AR-02](#ar-02-relationships-are-items) | Relationships are items | Proposed |
+| [AR-03](#ar-03-model-rules-are-enforced-on-every-write) | Model rules are enforced on every write | Proposed |
+| [AR-04](#ar-04-relationships-across-domains-and-models) | Relationships across domains and models | Open decision |
+| [AR-05](#ar-05-versioning-stages-and-merge) | Versioning, stages and merge | Open decision |
+| [AR-06](#ar-06-traceable-change-history) | Traceable change history | Proposed |
+| [AR-07](#ar-07-source-binding-without-source-knowledge) | Source binding without source knowledge | Open decision |
+| [AR-08](#ar-08-synchronization-on-demand) | Synchronization on demand | Open decision |
+| [AR-09](#ar-09-api-first) | API first | Proposed |
+| [AR-10](#ar-10-agent-access) | Agent access | Proposed |
+| [AR-11](#ar-11-transitive-queries) | Transitive queries | Proposed |
+| [AR-12](#ar-12-import-and-export-as-files) | Import and export as files | Proposed |
+| [AR-13](#ar-13-generic-views-and-domain-specific-views) | Generic views and domain-specific views | Proposed |
+| [AR-14](#ar-14-data-volume) | Data volume | Proposed |
+| [AR-15](#ar-15-response-times) | Response times | Open decision |
+| [AR-16](#ar-16-runs-in-docker-on-a-single-node) | Runs in Docker on a single node | Proposed |
+| [AR-17](#ar-17-authentication-and-authorization) | Authentication and authorization | Proposed |
+| [AR-18](#ar-18-licenses-of-components-and-dependencies) | Licenses of components and dependencies | Open decision |
+| [AR-19](#ar-19-small-agent-friendly-technology-stack) | Small, agent-friendly technology stack | Proposed |
 
 ---
 

@@ -29,10 +29,13 @@ corvia is a research, exploration and experimentation project. One of its questi
 | Location | Content |
 |---|---|
 | `README.md` | Vision, project character, naming, license |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Reviews, approvals and artifact status. Approving a pull request confirms consistency, not content. The status model there is a proposal until decision M2 is made. Whether this file is the shared rulebook for humans and agents (decision M1) is open. |
 | `docs/drafts/` | Drafts and starting points for discussion. Each file starts with a status line. |
-| `docs/architecture/` | Architecture documentation: requirements, structure and concepts. Each file starts with a status line. |
-| `docs/architecture/decisions/` | Architecture decision records (ADRs), numbered `NNNN-<topic>.md`. Each starts with a status line (Proposed, Accepted, Superseded). |
+| `docs/architecture/` | Architecture documentation: requirements, structure and concepts. Each file starts with a status line. Each architecture requirement also has a status in the overview table. |
+| `docs/architecture/decisions/` | Architecture decision records (ADRs), numbered `NNNN-<topic>.md`. Each starts with a status line. The proposed values are `Proposed`, `Accepted`, `Superseded` and `Rejected` ([CONTRIBUTING.md](CONTRIBUTING.md)). |
 | `docs/journal/` | A rough record of how we work and what we learn, especially about collaboration between humans and AI. One file per session or milestone, named `YYYY-MM-DD-<topic>.md`. |
+
+- **Approval is not acceptance.** Approving a pull request confirms that it is consistent with the base it was built on. It does not accept an ADR, a requirement or any other content. Content acceptance is recorded only through the status of the artifact. The decided rule and the proposed status model are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - **Document as you go.** Summarize results, decisions and their reasons while you work, not afterwards.
 - **Journal entries focus on insight, not on operational detail.** Readers want to learn how we work, not every setup step.
